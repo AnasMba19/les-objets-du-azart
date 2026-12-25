@@ -13,6 +13,7 @@ const nav = [
   ...(site.salonDeThe ? [{ href: 'salon-de-the.html', label: 'Salon de Thé', id: 'salon-de-the' }] : []),
   { href: 'evenements.html', label: 'Événements', id: 'evenements' },
   { href: 'flaneries-alencon.html', label: 'Flâneries', id: 'flaneries' },
+  { href: 'carnet.html', label: 'Le Carnet', id: 'carnet' },
   { href: 'contact.html', label: 'Contact', id: 'contact' },
 ];
 
@@ -65,7 +66,7 @@ const jsonLd = {
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
   {site.bandeauExemples && (
-    <div class="banner">Site en préparation : les objets présentés sont des exemples, le catalogue arrive bientôt.</div>
+    <div class="banner">Le catalogue donne l'esprit de la boutique, les pièces changent souvent : demandez à Mouna ce qui vient d'arriver.</div>
   )}
   <header class="header">
     <div class="wrap">
@@ -109,6 +110,7 @@ const jsonLd = {
           <h4>Visiter</h4>
           <a href="boutique.html">La Boutique</a>
           <a href="services.html">Débarras et estimation</a>
+          <a href="carnet.html">Le carnet de la boutique</a>
           <a href="evenements.html">Événements</a>
           <a href="flaneries-alencon.html">Flâneries à Alençon</a>
           <a href="english.html" lang="en">In English</a>
@@ -123,7 +125,7 @@ const jsonLd = {
           {site.facebook && <a href={site.facebook} target="_blank" rel="noopener">Facebook</a>}
         </div>
       </div>
-      <div class="legal">© {new Date().getFullYear()} {site.nom}, {site.ville}. Tous droits réservés. <a href="credits.html" style="display:inline;margin-left:14px">Crédits photos</a></div>
+      <div class="legal">© {new Date().getFullYear()} {site.nom}, {site.ville}. Tous droits réservés. <a href="credits.html" style="display:inline;margin-left:14px">Crédits photos</a> <a href="mentions-legales.html" style="display:inline;margin-left:14px">Mentions légales</a></div>
     </div>
   </footer>
 
@@ -131,7 +133,7 @@ const jsonLd = {
     <div class="tete"><h2>Ma sélection</h2><button type="button" data-fermer-selection>Fermer</button></div>
     <ul id="selection-liste"></ul>
     <div class="pied">
-      <p class="muted" style="font-size:.9rem">Envoyez votre sélection à Mouna : elle vous répond sur la disponibilité de chaque pièce.</p>
+      <p class="muted" style="font-size:.9rem">Envoyez votre sélection à Mouna : elle vous dit ce qu'elle a en boutique, ou ce qu'elle peut chercher pour vous.</p>
       <a class="btn btn-primary" id="selection-envoyer" target="_blank" rel="noopener" href={`https://wa.me/${site.whatsapp}`}>Envoyer sur WhatsApp</a>
     </div>
   </aside>
@@ -167,7 +169,7 @@ const jsonLd = {
           b.addEventListener('click', function () { basculer(x.id, x.titre); });
           li.appendChild(a); li.appendChild(b); ul.appendChild(li);
         });
-        var texte = 'Bonjour Mouna, voici ma sélection repérée sur le site :\n' + l.map(function (x) { return '- ' + x.titre + ' (' + base + '/objet-' + x.id + '.html)'; }).join('\n') + '\nSont-elles toujours disponibles ?';
+        var texte = 'Bonjour Mouna, voici ma sélection repérée sur le site :\n' + l.map(function (x) { return '- ' + x.titre + ' (' + base + '/objet-' + x.id + '.html)'; }).join('\n') + '\nLes avez-vous, ou des pièces de ce style ?';
         document.getElementById('selection-envoyer').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(texte);
       }
       var panneau = document.getElementById('selection');

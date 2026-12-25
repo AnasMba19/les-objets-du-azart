@@ -13,6 +13,7 @@ en une a deux minutes.
 | Marquer un objet reserve ou vendu | champ `statut` du fichier de l'objet |
 | Ajouter une photo client (Nous chez Vous) | `src/content/nous-chez-vous.json` + photo dans `public/images/nous-chez-vous/` |
 | Changer telephone, adresse, horaires, liens | `src/site.config.ts` |
+| Ajouter ou corriger une bonne adresse | `src/content/adresses.json` |
 | Activer la page Salon de The | `salonDeThe: true` dans `src/site.config.ts` |
 
 Ne touche ni a `src/layouts`, ni a `src/components`, ni a `src/styles`, ni a
@@ -49,6 +50,8 @@ Deux ou trois phrases simples et chaleureuses qui donnent envie.
 - Pas de tiret long, pas de guillemets typographiques : apostrophe droite `'`.
 - Les photos d'objets a vendre doivent montrer l'objet reel. L'IA peut
   ameliorer une vraie photo (lumiere, fond, recadrage), jamais inventer l'objet.
+- Une photo creee par IA n'est permise que pour l'ambiance ou une fiche
+  d'inspiration `exemple: true` (mention "Photo d'illustration" automatique).
 - Un objet vendu reste en ligne avec `statut: vendu` quelques semaines,
   puis on supprime son fichier et ses photos.
 - Quand tous les objets d'exemple (`exemple: true`) ont ete remplaces,

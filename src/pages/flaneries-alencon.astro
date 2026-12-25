@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { dispo } from '../lib/photo';
+import adresses from '../content/adresses.json';
+const carte = (ou: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ou + ', 61000 Alençon')}`;
 const ph = (n: string) => `images/alencon/${n}.webp`;
 ---
 <Base page="flaneries" titre="Flâneries à Alençon : patrimoine, marché et bonnes adresses" description="Que faire à Alençon ? Musée des Beaux-Arts et de la Dentelle, quartier Saint-Léonard, basilique Notre-Dame, Halle au Blé et marché : nos idées de balade autour de la brocante.">
@@ -43,19 +45,23 @@ const ph = (n: string) => `images/alencon/${n}.webp`;
         </div>
         <div class="lieu">
           <h3>Le marché, place de la Magdeleine</h3>
-          <p>Produits frais, fromages normands et petits producteurs : le marché donne le pouls de la ville. Mouna partagera bientôt ici ses bistrots et salons de thé coups de cœur.</p>
+          <p>Le jeudi et le samedi matin, au pied de la basilique : produits frais, fromages normands et petits producteurs. Le samedi, on passe au marché, puis à la boutique.</p>
         </div>
       </div>
     </div>
 
     <div class="chapter">
-      <h2>Les copains du coin</h2>
-      <p class="muted" style="max-width:640px">Alençon, c'est aussi un réseau de commerçants indépendants que nous aimons recommander. Fleuristes, libraires, artisans d'art : la liste arrive bientôt.</p>
-      <div class="lieux" style="margin-top:24px">
-        <article class="lieu"><h3>Fleuristes</h3><p>Adresses à venir.</p></article>
-        <article class="lieu"><h3>Libraires</h3><p>Adresses à venir.</p></article>
-        <article class="lieu"><h3>Artisans d'art</h3><p>Adresses à venir.</p></article>
+      <h2>Les bonnes adresses du coin</h2>
+      <p class="muted" style="max-width:640px">Alençon, c'est aussi des commerçants et des artisans à découvrir. Voici un petit carnet pour prolonger la balade, à commencer par les voisins de la place.</p>
+      <div class="lieux adresses" style="margin-top:24px">
+        {adresses.map((g) => (
+          <article class="lieu">
+            <h3>{g.titre}</h3>
+            <ul>{g.liste.map((a) => <li><strong>{a.nom}</strong><span>{a.quoi}</span><a href={carte(a.ou)} target="_blank" rel="noopener">{a.ou}</a></li>)}</ul>
+          </article>
+        ))}
       </div>
+      <p class="muted" style="margin-top:22px;font-size:.95rem">Adresses relevées en décembre 2026. Pensez à vérifier les horaires avant de vous déplacer. Une adresse à ajouter ou à corriger ? <a href="contact.html">Écrivez-nous</a>.</p>
     </div>
   </section>
 </Base>

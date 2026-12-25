@@ -368,3 +368,16 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) { .manicule, .loupe { display: none; } .frontispice h1 .l { opacity: 1; } }
 .manicule.haut span { animation: pointe-haut 1.1s ease-in-out infinite; }
 @keyframes pointe-haut { 0%, 100% { transform: rotate(-90deg) translateX(0); } 50% { transform: rotate(-90deg) translateX(5px); } }
+
+/* Bonnes adresses */
+.adresses ul { list-style: none; margin: 0; padding: 0 10px; }
+.adresses li { padding: 10px 0; border-top: 1px solid var(--filet); line-height: 1.35; }
+.adresses li strong { display: block; font-weight: 500; }
+.adresses li span { display: block; color: var(--muted); font-style: italic; font-size: .98rem; }
+.adresses li a { font-size: .98rem; color: var(--sepia); }
+.choix { display: flex; flex-wrap: wrap; gap: 8px 20px; border: 0; padding: 0; margin: 0; }
+.choix legend { font: 400 1rem var(--titre-sc); letter-spacing: .03em; color: var(--sepia); padding: 0; margin-bottom: 6px; }
+.choix .check, .form > .check { margin: 0; }
+@media (max-width: 1100px) and (min-width: 901px) { .nav a { padding: 3px 9px; } }
+@media (max-width: 600px) { .recherche { flex-wrap: wrap; } .recherche input { min-width: 0; flex: 1 1 100%; } .recherche select { flex: 1; } }
+.infos dd { overflow-wrap: anywhere; }

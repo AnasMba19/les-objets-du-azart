@@ -1,10 +1,16 @@
 [
   {
+    "id": "puces-alenconnaises",
+    "date": "1er samedi du mois",
+    "titre": "Les Puces Alençonnaises",
+    "lieu": "Halle au Blé, Alençon",
+    "texte": "Meubles, bibelots, livres et disques anciens autour de la Halle au Blé. La date peut bouger les mois de fêtes."
+  },
+  {
     "id": "brocante-lancrel",
-    "date": "1er mai",
+    "date": "1er mai 2027",
     "titre": "Brocante du quartier Lancrel",
-    "lieu": "Quartier Lancrel, Alençon",
-    "texte": "Le grand rendez-vous des chineurs du quartier. Venez nous retrouver, la boutique est à deux pas.",
-    "aConfirmer": true
+    "lieu": "Cour carrée de la Dentelle, Alençon",
+    "texte": "Le grand rendez-vous des chineurs du quartier, chaque 1er mai. La boutique est tout près."
   }
 ]

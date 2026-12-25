@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, categories, wa } from '../site.config';
+---
+<Base page="carnet" titre="Le carnet de la boutique" description="Inscrivez-vous au carnet des objets du Az'art : Mouna vous prévient sur WhatsApp des arrivages, des événements et de la pièce que vous cherchez.">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Le carnet de la boutique</span>
+      <h1>Dites-nous ce que vous cherchez</h1>
+      <p>Un miroir, une assiette qui manque au service, une robe des années cinquante ? Mouna le note dans son carnet et vous écrit quand elle le trouve.</p>
+    </div>
+  </section>
+
+  <section class="wrap split" style="padding-bottom:90px">
+    <div class="panel">
+      <h2>M'inscrire au carnet</h2>
+      <form class="form" id="carnet" novalidate>
+        <div class="row2">
+          <div class="field"><label for="c-nom">Prénom et nom</label><input id="c-nom" name="nom" autocomplete="name" required /></div>
+          <div class="field"><label for="c-ville">Ville</label><input id="c-ville" name="ville" autocomplete="address-level2" /></div>
+        </div>
+        <fieldset class="choix">
+          <legend>Ce qui m'intéresse</legend>
+          {Object.values(categories).map((c) => <label class="check"><input type="checkbox" name="gout" value={c.nom} /> <span>{c.nom}</span></label>)}
+        </fieldset>
+        <div class="field"><label for="c-cherche">La pièce que je cherche (facultatif)</label><textarea id="c-cherche" name="cherche" placeholder="Style, dimensions, couleur, budget..."></textarea></div>
+        <label class="check"><input type="checkbox" name="accord" /> <span>J'accepte de recevoir les arrivages et les dates de la boutique sur WhatsApp. Un simple message "stop" suffit pour arrêter.</span></label>
+        <button class="btn btn-primary" type="submit">Envoyer sur WhatsApp</button>
+        <div class="notice" id="carnet-retour" role="status" hidden></div>
+      </form>
+    </div>
+    <div>
+      <h2>À quoi sert le carnet&nbsp;?</h2>
+      <ol class="steps" style="grid-template-columns:1fr">
+        <li><h3>Vos recherches sont notées</h3><p class="muted">Vous décrivez la pièce, Mouna y pense quand elle chine.</p></li>
+        <li><h3>Les arrivages vous parviennent</h3><p class="muted">Selon vos goûts, directement sur WhatsApp, sans compte à créer.</p></li>
+        <li><h3>Les dates à ne pas manquer</h3><p class="muted">Brocante de Lancrel, puces et rendez-vous de la boutique.</p></li>
+      </ol>
+      <p class="muted" style="font-size:.95rem;margin-top:24px">Le site n'enregistre rien : vos informations partent uniquement dans votre message à Mouna.</p>
+      {site.chaineWhatsapp && <p><a class="btn" href={site.chaineWhatsapp} target="_blank" rel="noopener">Suivre la chaîne WhatsApp</a></p>}
+      <p><a class="muted" href={wa('Bonjour Mouna,')} target="_blank" rel="noopener">Ou écrivez simplement à Mouna</a></p>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ num: site.whatsapp }}>
+    (function () {
+      var form = document.getElementById('carnet');
+      var retour = document.getElementById('carnet-retour');
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var d = new FormData(form);
+        var nom = (d.get('nom') || '').trim(), ville = (d.get('ville') || '').trim(), cherche = (d.get('cherche') || '').trim();
+        retour.hidden = false;
+        if (!nom) { retour.textContent = "Merci d'indiquer votre nom."; document.getElementById('c-nom').focus(); return; }
+        if (!d.get('accord') && !cherche) { retour.textContent = "Cochez l'accord pour recevoir les arrivages, ou décrivez la pièce que vous cherchez."; return; }
+        var gouts = d.getAll('gout');
+        var t = 'Bonjour Mouna, je souhaite être dans le carnet de la boutique.\n\nNom : ' + nom +
+          (ville ? '\nVille : ' + ville : '') +
+          (gouts.length ? '\nMes goûts : ' + gouts.join(', ') : '') +
+          (cherche ? '\nJe cherche : ' + cherche : '') +
+          '\nArrivages sur WhatsApp : ' + (d.get('accord') ? 'oui' : 'non, seulement ma recherche');
+        var lien = 'https://wa.me/' + num + '?text=' + encodeURIComponent(t);
+        retour.innerHTML = 'Votre message est prêt : il reste à appuyer sur Envoyer dans WhatsApp. <a target="_blank" rel="noopener">Ouvrir WhatsApp</a>';
+        retour.querySelector('a').href = lien;
+        window.open(lien, '_blank', 'noopener');
+      });
+    })();
+  </script>
+</Base>

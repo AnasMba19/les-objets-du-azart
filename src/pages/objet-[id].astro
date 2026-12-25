@@ -31,7 +31,7 @@ const pageUrl = `${site.url}/objet-${objet.id}.html`;
           {photos.length ? <img id="main-photo" src={photos[0]} alt={d.titre} /> : <Illustration nom={d.illustration ?? cat.illustration} label={d.titre} />}
           {d.statut !== 'disponible' && <span class={`badge ${d.statut}`}>{d.statut === 'vendu' ? 'Vendu' : 'Réservé'}</span>}
         </div>
-        {photos.length > 0 && d.exemple && <p class="muted" style="font-size:.85rem;margin:10px 0 0">Photo d'illustration : la pièce disponible en boutique peut différer.</p>}
+        {photos.length > 0 && d.exemple && <p class="muted" style="font-size:.85rem;margin:10px 0 0">Photo d'illustration : ce lot montre le style de la boutique, la pièce en rayon peut différer.</p>}
         {photos.length > 1 && (
           <div class="thumbs">
             {photos.map((p, i) => <button type="button" data-src={p} aria-label={`Photo ${i + 1}`}><img src={p} alt="" loading="lazy" /></button>)}
@@ -64,10 +64,12 @@ const pageUrl = `${site.url}/objet-${objet.id}.html`;
           <a class="btn btn-primary" id="wa-objet" target="_blank" rel="noopener"
              data-base={d.statut === 'vendu'
                ? `Bonjour Mouna, j'aimais beaucoup "${d.titre}" (vendu). Pouvez-vous me prévenir si une pièce semblable arrive ?`
+               : d.exemple
+               ? `Bonjour Mouna, j'aime beaucoup le style "${d.titre}" (${cat.nom}). Avez-vous une pièce de ce genre en ce moment ?`
                : `Bonjour Mouna, je suis intéressé(e) par "${d.titre}" (${cat.nom}). Est-il toujours disponible ?`}
              data-url={pageUrl} data-num={site.whatsapp}
              href={`https://wa.me/${site.whatsapp}`}>
-            {d.statut === 'vendu' ? 'Être prévenu(e)' : 'Réserver sur WhatsApp'}
+            {d.statut === 'vendu' ? 'Être prévenu(e)' : d.exemple ? 'Demander une pièce de ce style' : 'Réserver sur WhatsApp'}
           </a>
           {d.statut !== 'vendu' && (
             <button class="btn coeur-large" type="button" data-coeur={objet.id} data-titre={d.titre} aria-pressed="false">

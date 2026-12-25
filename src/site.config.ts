@@ -16,15 +16,19 @@ export const site = {
   whatsapp: '33673487305', // format international, sans le +
   email: 'lesobjetsduazart@gmail.com',
 
-  // Laisser vide tant que les horaires ne sont pas confirmes.
+  // Horaires annonces par la boutique, cales sur le rythme des commerces de la place.
   horaires: [
     { jours: 'Vendredi', heures: '14h30 - 19h' },
     { jours: 'Samedi', heures: '10h - 12h et 14h - 19h' },
     { jours: 'Lundi au jeudi', heures: 'sur rendez-vous' },
     { jours: 'Dimanche', heures: 'fermé' },
   ] as { jours: string; heures: string }[],
-  // Phrase affichee sous les horaires. Vider quand ils sont confirmes.
-  horairesNote: 'Horaires indicatifs : un petit message WhatsApp avant de venir.',
+  // Phrase affichee sous les horaires. Vider pour la retirer.
+  horairesNote: 'Vous venez de loin ou pour une pièce précise ? Un petit message WhatsApp avant de passer.',
+
+  // Mentions legales. La ligne SIRET s'affiche des que le numero est renseigne.
+  gerante: 'Mouna Salhi Rekik',
+  siret: '',
 
   // Lien vers la fiche Google de la boutique (pour les avis).
   avisGoogle: 'https://www.google.com/search?q=Les+objets+du+Az%27art+Alen%C3%A7on',
@@ -36,7 +40,8 @@ export const site = {
   // Page Salon de the : construite mais masquee. Passer a true pour l'activer.
   salonDeThe: false,
 
-  // Affiche un bandeau tant que le catalogue contient des objets d'exemple.
+  // Affiche un bandeau et des boutons adaptes tant que le catalogue presente
+  // des pieces d'inspiration (exemple: true) et non de vrais objets.
   bandeauExemples: true,
 };
 

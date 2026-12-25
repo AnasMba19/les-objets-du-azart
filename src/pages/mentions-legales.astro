@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+---
+<Base page="mentions" titre="Mentions légales" description="Mentions légales et confidentialité du site des objets du Az'art, brocante à Alençon." noindex>
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Informations</span>
+      <h1>Mentions légales</h1>
+    </div>
+  </section>
+  <section class="wrap" style="padding-bottom:90px;max-width:820px">
+    <div class="panel infos">
+      <dl>
+        <dt>Boutique</dt><dd>{site.nom}</dd>
+        <dt>Responsable</dt><dd>{site.gerante}</dd>
+        <dt>Adresse</dt><dd>{site.adresse}, {site.codePostal} {site.ville}</dd>
+        <dt>Contact</dt><dd>{site.telephone}, {site.email}</dd>
+        {site.siret && <><dt>SIRET</dt><dd>{site.siret}</dd></>}
+        <dt>Hébergeur</dt><dd>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</dd>
+      </dl>
+    </div>
+    <h2 style="margin-top:50px">Vos données</h2>
+    <p>Le site ne crée pas de compte, n'utilise pas de mesure d'audience et n'enregistre pas ce que vous écrivez dans les formulaires. Votre message s'ouvre dans WhatsApp et ne part que si vous l'envoyez. La boutique garde alors vos coordonnées pour vous répondre et, si vous l'avez accepté, vous prévenir des arrivages.</p>
+    <p>Pour consulter, corriger ou faire effacer vos informations, écrivez à {site.email}. Vous pouvez aussi vous adresser à la CNIL.</p>
+    <p>Votre sélection de pièces et le choix de l'ambiance claire ou sombre restent dans votre navigateur. Les polices de caractères et le plan d'accès sont fournis par Google, qui reçoit à ce titre votre adresse IP.</p>
+    <h2>Photos</h2>
+    <p>Les photos marquées "Photo d'illustration" montrent un style, pas un objet précis en vente. Le détail est sur la page <a href="credits.html">Crédits photos</a>.</p>
+  </section>
+</Base>

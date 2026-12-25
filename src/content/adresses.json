@@ -1,0 +1,31 @@
+[
+  { "titre": "Les voisins de la place", "liste": [
+    { "nom": "Charcuterie de Lancrel", "quoi": "Boucherie, charcuterie, traiteur", "ou": "70 place du Commandant Desmeulles" },
+    { "nom": "La Civette", "quoi": "Café, tabac, presse", "ou": "1 rue de Lancrel" },
+    { "nom": "Les Burgers de Lancrel", "quoi": "Restauration rapide", "ou": "64 place du Commandant Desmeulles" }
+  ] },
+  { "titre": "Fleuristes", "liste": [
+    { "nom": "Chlorophylle", "quoi": "Fleuriste et jardinerie, quartier Lancrel", "ou": "54 rue Jullien" },
+    { "nom": "Une jolie pensée", "quoi": "Artisan fleuriste", "ou": "70 ter place de la Halle au Blé" },
+    { "nom": "Fanny Fleurs", "quoi": "Fleuriste du centre-ville", "ou": "89 Grande Rue" }
+  ] },
+  { "titre": "Livres et salons de thé", "liste": [
+    { "nom": "Le Passage", "quoi": "Librairie indépendante", "ou": "8 rue du Bercail" },
+    { "nom": "The Fawn Palace", "quoi": "Salon de thé et librairie", "ou": "4 place du Puits-des-Forges" },
+    { "nom": "Gamoji", "quoi": "Salon de thé", "ou": "62 rue aux Sieurs" }
+  ] },
+  { "titre": "Restaurer un siège, un meuble", "liste": [
+    { "nom": "Atelier La Méridienne", "quoi": "Tapisserie d'ameublement", "ou": "47 rue Jullien" },
+    { "nom": "L'Atelier de Murielle", "quoi": "Tapisserie d'ameublement", "ou": "57 avenue de Courteille" },
+    { "nom": "Miot Nobis", "quoi": "Ébénisterie", "ou": "14 rue Nicolas Appert" }
+  ] },
+  { "titre": "Artisans d'art", "liste": [
+    { "nom": "Ox", "quoi": "Céramiste", "ou": "3 rue du Jeudi" },
+    { "nom": "Spiromix", "quoi": "Luminaires", "ou": "44 avenue Wilson" },
+    { "nom": "Juliette Sagot", "quoi": "Marqueterie contemporaine", "ou": "41 chemin des Châtelets" }
+  ] },
+  { "titre": "La dentelle", "liste": [
+    { "nom": "Atelier conservatoire national de dentelle", "quoi": "Point d'Alençon", "ou": "13 rue Jullien" },
+    { "nom": "Musée des Beaux-Arts et de la Dentelle", "quoi": "Cour carrée de la Dentelle", "ou": "Cour carrée de la Dentelle" }
+  ] }
+]

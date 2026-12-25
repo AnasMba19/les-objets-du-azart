@@ -13,6 +13,7 @@ const photos = await getCollection('chezVous');
       <span class="eyebrow">Nous chez Vous</span>
       <h1>Une nouvelle vie pour nos trouvailles</h1>
       <p class="quote" style="margin-top:20px">Rien ne nous fait plus plaisir que de voir nos trouvailles installées dans leur nouvelle vie. Une table de ferme dans votre salle à manger, un miroir vintage dans votre entrée ou un vêtement rétro porté avec style... Cette page est la vôtre ! Merci pour vos partages et votre fidélité.</p>
+      <p style="margin-top:18px">En attendant vos photos, voici quelques ambiances pour vous inspirer.</p>
     </div>
   </section>
 
@@ -21,7 +22,7 @@ const photos = await getCollection('chezVous');
       {photos.map((p) => (
         <figure>
           {dispo(p.data.photo) ? <img src={p.data.photo} alt={p.data.legende} loading="lazy" /> : <div class="ph"><Illustration nom={p.data.illustration ?? 'interieur'} label={p.data.legende} /></div>}
-          <figcaption>{p.data.legende}{p.data.prenom && <> · <strong>{p.data.prenom}{p.data.ville && `, ${p.data.ville}`}</strong></>}</figcaption>
+          <figcaption>{p.data.legende}{p.data.exemple && <span style="display:block;font-size:.85rem">Photo d'illustration</span>}{p.data.prenom && <> · <strong>{p.data.prenom}{p.data.ville && `, ${p.data.ville}`}</strong></>}</figcaption>
         </figure>
       ))}
     </div>
