@@ -4,8 +4,8 @@
 export const site = {
   nom: "Les objets du Az'art",
   accroche: 'Brocante et art de vivre à Alençon',
-  url: 'https://anasmba19.github.io/les-objets-du-azart',
-  // Domaine definitif (deja utilise par la boutique) : https://www.lesobjetsduazart.fr
+  url: 'https://www.lesobjetsduazart.com',
+  // Domaine definitif, declare aussi dans public/CNAME.
 
   ville: 'Alençon',
   codePostal: '61000',
