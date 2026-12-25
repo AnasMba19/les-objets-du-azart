@@ -14,7 +14,7 @@ export const site = {
 
   telephone: '06 73 48 73 05',
   whatsapp: '33673487305', // format international, sans le +
-  email: 'lesobjetsduazart@gmail.com',
+  email: 'contact@lesobjetsduazart.com',
 
   // Horaires annonces par la boutique, cales sur le rythme des commerces de la place.
   horaires: [
